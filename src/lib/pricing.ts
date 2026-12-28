@@ -4,7 +4,9 @@ export type Plan = Omit<PricingCardProps, "className">;
 
 /**
  * Pricing plans shown in the homepage Pricing section.
- * Prices follow issue #37 and are still awaiting confirmation — change them here only.
+ * Prices follow issue #37, with the monthly Premium price set by #153 so the
+ * annual plan really saves 20% ($21 × 12 = $252/yr vs $198/yr, about 21%).
+ * Change them here only.
  */
 export const plans: Plan[] = [
   {
@@ -22,7 +24,7 @@ export const plans: Plan[] = [
   },
   {
     name: "Obliq Premium",
-    price: { annually: "$198", monthly: "$18" },
+    price: { annually: "$198", monthly: "$21" },
     period: { annually: "/yr", monthly: "/mo" },
     description: "For pro use with light needs.",
     features: [

@@ -41,11 +41,11 @@ test("pricing toggle switches between annual and monthly prices", async ({ page 
 
   await expect(annually).toHaveAttribute("aria-checked", "true");
   await expect(page.getByText("$198", { exact: true })).toBeVisible();
-  await expect(page.getByText("$18", { exact: true })).toBeHidden();
+  await expect(page.getByText("$21", { exact: true })).toBeHidden();
 
   await monthly.click();
   await expect(monthly).toHaveAttribute("aria-checked", "true");
-  await expect(page.getByText("$18", { exact: true })).toBeVisible();
+  await expect(page.getByText("$21", { exact: true })).toBeVisible();
   await expect(page.getByText("$198", { exact: true })).toBeHidden();
 });
 
