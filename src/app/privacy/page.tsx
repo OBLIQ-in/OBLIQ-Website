@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
-import Link from "next/link";
 import { type ReactNode } from "react";
 import { siteConfig } from "@/lib/site";
 
@@ -261,8 +260,8 @@ export default function PrivacyPage() {
           <PolicySection id="contact" title={sections[9].title}>
             <p>
               Questions about this policy or your data? Email{" "}
-              <a href={`mailto:${siteConfig.email.support}`}>{siteConfig.email.support}</a> or reach
-              us through our <Link href="/contact">contact page</Link>. To report a security issue,
+              <a href={`mailto:${siteConfig.email.support}`}>{siteConfig.email.support}</a>. To report a
+              security issue,
               please follow our{" "}
               <a
                 href="https://github.com/OBLIQ-in/OBLIQ-Website/blob/main/SECURITY.md"

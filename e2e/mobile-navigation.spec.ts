@@ -26,20 +26,33 @@ test("selecting the current page closes the mobile menu", async ({ page }) => {
   }
 });
 
-test("contact links close the menu when already at their redirected destination", async ({ page }) => {
-  for (const label of ["Join Our Team", "Try Obliq free"]) {
-    await page.goto("/contact-us");
-    await page.getByRole("button", { name: "Open menu" }).click();
-    const menu = page.getByRole("dialog", { name: "Mobile navigation" });
-    await expect(menu.getByRole("link", { name: "Features", exact: true })).toBeFocused();
-    const link = menu.getByRole("link", { name: label, exact: true });
-    await link.focus();
-    await expect(link).toBeFocused();
-    await link.press("Enter");
+test("Join Our Team closes the menu when already on /contact-us", async ({ page }) => {
+  await page.goto("/contact-us");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const menu = page.getByRole("dialog", { name: "Mobile navigation" });
+  await expect(menu.getByRole("link", { name: "Features", exact: true })).toBeFocused();
+  const link = menu.getByRole("link", { name: "Join Our Team", exact: true });
+  await link.focus();
+  await expect(link).toBeFocused();
+  await link.press("Enter");
 
-    await expect(page).toHaveURL("/contact-us");
-    await expectMenuClosed(page);
-  }
+  await expect(page).toHaveURL("/contact-us");
+  await expectMenuClosed(page);
+});
+
+test("Try Obliq free in the mobile menu opens the app and closes the menu", async ({ page }) => {
+  await page.goto("/features");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const link = page.getByRole("dialog", { name: "Mobile navigation" }).getByRole("link", { name: "Try Obliq free", exact: true });
+  await expect(link).toHaveAttribute("href", "https://app.obliq.in");
+  // Keep the test offline: swallow the app tab instead of loading app.obliq.in.
+  await page.context().route("https://app.obliq.in/**", (route) => route.fulfill({ body: "" }));
+  const popup = page.waitForEvent("popup");
+  await link.click();
+  await (await popup).close();
+
+  await expect(page).toHaveURL("/features");
+  await expectMenuClosed(page);
 });
 
 test("different-page navigation and Escape still close the menu", async ({ page }) => {

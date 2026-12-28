@@ -164,6 +164,28 @@ test("old /contact URL redirects to /contact-us", async ({ page }) => {
   await expect(page).toHaveURL("/contact-us");
 });
 
+test("product buttons go to the app or email, never the job form", async ({ page }) => {
+  await page.goto("/");
+  const app = "https://app.obliq.in";
+  await expect(page.locator('[data-analytics-cta="navbar"]')).toHaveAttribute("href", app);
+  await expect(page.locator('[data-analytics-cta="hero"]')).toHaveAttribute("href", app);
+
+  const pricing = page.locator("section#pricing");
+  await expect(pricing.getByRole("link", { name: "Try Obliq free" })).toHaveAttribute("href", app);
+  await expect(pricing.getByRole("link", { name: "Get started" })).toHaveAttribute("href", app);
+  await expect(pricing.getByRole("link", { name: "Contact sales" })).toHaveAttribute(
+    "href",
+    "mailto:support@obliq.in?subject=Obliq%20Enterprise",
+  );
+
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: "Contact", exact: true })).toHaveAttribute(
+    "href",
+    "mailto:support@obliq.in",
+  );
+  await expect(page.getByRole("navigation").first().getByRole("link", { name: "Join Our Team" })).toHaveAttribute("href", "/contact-us");
+  await expect(page.locator('a[href="/contact"]')).toHaveCount(0);
+});
+
 test("blog index links to a post that renders", async ({ page }) => {
   await page.goto("/blog");
   const firstPost = page.locator('main a[href^="/blog/"]').first();

@@ -163,9 +163,9 @@ export function Hero() {
           className="mt-8 flex flex-wrap items-center justify-center gap-3 animate-fade-up"
           style={enter(3)}
         >
-          <Link href="/contact" data-analytics-cta="hero" className="btn-primary" style={{ fontSize: "1rem", padding: "0.75rem 1.75rem" }}>
+          <a href={siteConfig.links.app} target="_blank" rel="noopener noreferrer" data-analytics-cta="hero" className="btn-primary" style={{ fontSize: "1rem", padding: "0.75rem 1.75rem" }}>
             Try Obliq free
-          </Link>
+          </a>
           <Link
             href="/features"
             className="btn-secondary"

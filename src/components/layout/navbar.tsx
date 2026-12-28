@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { siteConfig } from "@/lib/site";
 
 /**
  * Navbar — floating pill style matching obliqq.framer.ai
@@ -103,7 +104,7 @@ export function Navbar() {
     { label: "Benefits",     href: "/about"    },
     { label: "Pricing",      href: "/pricing"  },
     { label: "Blog",         href: "/blog"     },
-    { label: "Join Our Team",href: "/contact"  },
+    { label: "Join Our Team",href: "/contact-us" },
   ];
 
   return (
@@ -168,9 +169,9 @@ export function Navbar() {
             <ThemeToggle />
 
             {/* Desktop CTA */}
-            <Link href="/contact" data-analytics-cta="navbar" className="btn-primary hidden lg:inline-flex min-h-11 -my-0.5" style={{ fontSize: "0.875rem", padding: "0.55rem 1.25rem" }}>
+            <a href={siteConfig.links.app} target="_blank" rel="noopener noreferrer" data-analytics-cta="navbar" className="btn-primary hidden lg:inline-flex min-h-11 -my-0.5" style={{ fontSize: "0.875rem", padding: "0.55rem 1.25rem" }}>
               Try Obliq free
-            </Link>
+            </a>
 
             {/* Mobile toggle */}
             <button
@@ -229,9 +230,9 @@ export function Navbar() {
             );
           })}
           <div className="divider my-4" />
-          <Link href="/contact" onNavigate={() => setMenuOpen(false)} data-analytics-cta="mobile-menu" className="btn-primary text-center text-base py-4">
+          <a href={siteConfig.links.app} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)} data-analytics-cta="mobile-menu" className="btn-primary text-center text-base py-4">
             Try Obliq free
-          </Link>
+          </a>
         </div>
       </div>
     </>

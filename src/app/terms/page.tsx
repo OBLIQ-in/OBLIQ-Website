@@ -256,8 +256,7 @@ export default function TermsPage() {
           <TermsSection id="contact" title={sections[12].title}>
             <p>
               Questions about these terms? Email{" "}
-              <a href={`mailto:${siteConfig.email.support}`}>{siteConfig.email.support}</a> or use
-              our <Link href="/contact">contact page</Link>.
+              <a href={`mailto:${siteConfig.email.support}`}>{siteConfig.email.support}</a>.
             </p>
           </TermsSection>
         </div>
