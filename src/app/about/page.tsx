@@ -38,7 +38,7 @@ export default function AboutPage() {
             <GitFork className="h-5 w-5" />
             View on GitHub
           </Button>
-          <Button href="/contact" size="lg" variant="secondary">
+          <Button href={`mailto:${siteConfig.email.support}`} size="lg" variant="secondary">
             Get in touch
           </Button>
         </Reveal>

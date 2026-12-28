@@ -21,6 +21,8 @@ export const siteConfig = {
     repo,
     twitter: "https://twitter.com/obliq_in",
     discord: "https://discord.gg/XPC4ETU7kp",
+    /** The Obliq app. Signed-out visitors land on its login page, then the dashboard. */
+    app: "https://app.obliq.in",
   },
 
   email: {
@@ -47,7 +49,7 @@ export const siteConfig = {
       { label: "About", href: "/about" },
       { label: "Blog", href: "/blog" },
       { label: "Careers", href: "/contact-us" },
-      { label: "Contact", href: "/contact" },
+      { label: "Contact", href: "mailto:support@obliq.in" },
     ],
     community: [
       { label: "GitHub", href: "https://github.com/OBLIQ-in" },

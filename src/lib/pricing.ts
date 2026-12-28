@@ -1,4 +1,5 @@
 import type { PricingCardProps } from "@/components/ui/pricing-card";
+import { siteConfig } from "@/lib/site";
 
 export type Plan = Omit<PricingCardProps, "className">;
 
@@ -18,7 +19,7 @@ export const plans: Plan[] = [
       "CRM",
       "iOS & Android app",
     ],
-    cta: { label: "Try Obliq free", href: "/contact" },
+    cta: { label: "Try Obliq free", href: siteConfig.links.app },
   },
   {
     name: "Obliq Premium",
@@ -35,7 +36,7 @@ export const plans: Plan[] = [
     featured: true,
     badge: "Save 20%",
     badgeBilling: "annually",
-    cta: { label: "Get started", href: "/contact" },
+    cta: { label: "Get started", href: siteConfig.links.app },
   },
   {
     name: "Obliq Enterprise",
@@ -48,6 +49,9 @@ export const plans: Plan[] = [
       "Hubspot integration",
       "Timesheets",
     ],
-    cta: { label: "Contact sales", href: "/contact" },
+    cta: {
+      label: "Contact sales",
+      href: `mailto:${siteConfig.email.support}?subject=${encodeURIComponent("Obliq Enterprise")}`,
+    },
   },
 ];
